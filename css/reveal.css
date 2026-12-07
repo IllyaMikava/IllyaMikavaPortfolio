@@ -1,0 +1,33 @@
+  /* ---------- reveal ---------- */
+  .js .rv { opacity: 0; transform: translateY(10px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+  /* .js .rv would otherwise override the cards' own hover transition, so keep both */
+  .js .proj.rv, .js .fact-card.rv { transition: opacity 500ms var(--ease), transform 500ms var(--ease), border-color var(--hover-slow) var(--ease-soft); }
+
+  #mdBtn { width: auto; padding: 0 .6rem; font: 600 .72rem/1 var(--mono); }
+  #md { position: fixed; inset: 0; z-index: 100; display: none; overflow: auto; background: var(--bg); color: var(--ink); font: .86rem/1.75 var(--mono); }
+  #md.open { display: block; }
+  @media (prefers-reduced-motion: no-preference) { #md.open { animation: mdin 260ms var(--ease-soft); } @keyframes mdin { from { opacity: 0; } } }
+  .md-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .6rem; padding: .7rem 1.25rem; padding-top: calc(.7rem + env(safe-area-inset-top, 0px)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); color: var(--muted); }
+  .md-bar .sp { flex: 1; }
+  .md-bar .btn { padding: .45rem .8rem; font-size: .72rem; }
+  .md-body { max-width: 54rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; counter-reset: l; }
+  .md-line { display: grid; grid-template-columns: 3rem 1fr; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .md-line::before { counter-increment: l; content: counter(l); text-align: right; padding-right: 1rem; color: var(--muted); opacity: .45; user-select: none; }
+  .md-h { color: var(--accent); font-weight: 700; } .md-m { color: var(--muted); }
+  .md-body a { color: var(--accent2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- gentle scroll reveal ---------- */
+.js .rv{transform:translateY(16px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+.js .proj.rv,.js .fact-card.rv{transition:opacity 700ms var(--ease),transform 700ms var(--ease),border-color var(--hover-slow) var(--ease-soft)}
+.js .rv.in{opacity:1;transform:none}
+html{scroll-padding-top:3.5rem}
+@media print{.js .rv{opacity:1!important;transform:none!important}}
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rv, .js .proj.rv, .js .fact-card.rv { opacity: 1; transform: none; transition: none; }
+    .sticker { transition: none; }
+    .btn:active, .icon-btn:active, .seg button:active { transform: none; }
+  }
+  @media (prefers-contrast: more) { :root { --muted: #BFD0F5; --line: rgba(230,237,253,.3); } }

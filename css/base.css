@@ -1,0 +1,52 @@
+  /* ============================================================
+     Palette (from your references)
+       Prussian #050A30 · Ultramarine ramp #071039 #0F2270 #1A3BB0 #2E5DE6 #6E92F2 #AFC5F8 #E6EDFD
+       Electric Tundra: Blue #0000FF + Cyan #00FFFF (glow + data highlight only)
+     ============================================================ */
+  :root {
+    --bg:        #050A30;
+    --surface:   rgba(110,146,242,0.06);
+    --line:      rgba(175,197,248,0.16);
+    --ink:       #E6EDFD;
+    --muted:     #93A8DD;
+    --accent:    #00FFFF;      /* data that matters */
+    --accent2:   #6E92F2;      /* secondary series */
+    --c3:        #AFC5F8;      /* third series */
+    --off:       rgba(175,197,248,0.10);
+    --on-accent: #050A30;
+    --glow-a:    rgba(0,255,255,0.34);
+    --glow-b:    rgba(0,0,255,0.55);
+    --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);   /* slow, gentle hover easing */
+    --hover-slow: 650ms;
+    color-scheme: dark;
+    font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  :root[data-theme="light"] {
+    --bg:        #F4F7FE;
+    --surface:   #FFFFFF;
+    --line:      rgba(7,16,57,0.13);
+    --ink:       #071039;
+    --muted:     #44558F;
+    --accent:    #1A3BB0;
+    --accent2:   #6E92F2;
+    --c3:        #00B7C7;
+    --off:       rgba(7,16,57,0.08);
+    --on-accent: #FFFFFF;
+    --glow-a:    rgba(0,255,255,0.30);
+    --glow-b:    rgba(46,93,230,0.22);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .mono { font-family: var(--mono); }
+  /* original edge = (100vw - 1088px)/2 + 24px, now 1.5x smaller (16px minimum on small screens) */
+  .wrap { max-width: none; margin: 0 auto; padding: 0 max(16px, calc(((100vw - 1088px) / 2 + 24px) / 1.5)); }
+  section { padding: 4rem 0; }
+  @media (max-width: 640px) { section { padding: 2.75rem 0; } }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

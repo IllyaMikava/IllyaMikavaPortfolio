@@ -1,0 +1,76 @@
+  /* ---------- hero ---------- */
+  .hero { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column;
+    min-height: calc(100vh - 3.5rem - 1px); min-height: calc(100svh - 3.5rem - 1px); border-bottom: 1px solid var(--line); }
+  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 18%, transparent) 1px, transparent 1.6px); background-size: 30px 30px;
+    -webkit-mask-image: radial-gradient(70% 90% at 72% 42%, #000, transparent 80%); mask-image: radial-gradient(70% 90% at 72% 42%, #000, transparent 80%); }
+  .hero-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-top: 3rem; padding-bottom: 4rem; }
+  @media (min-width: 1000px) { .hero-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(2rem, 5vw, 5rem); } }
+  .glow {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 24rem; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60% 90% at 50% 125%, var(--glow-a), transparent 70%),
+      radial-gradient(45% 75% at 12% 120%, var(--glow-b), transparent 72%),
+      radial-gradient(40% 70% at 92% 118%, var(--glow-b), transparent 72%);
+    filter: blur(8px);
+  }
+  .hero-copy > * { max-width: 44rem; }
+  .hero-copy .lead { max-width: 38rem; }
+  .hero .btn { font-size: 1rem; padding: .7rem 1.2rem; }
+  .cue-row { position: absolute; left: 0; right: 0; bottom: 1.1rem; pointer-events: none; }
+  .hero-cue { pointer-events: auto; font: .72rem/1 var(--mono); color: var(--muted); text-decoration: none; letter-spacing: .03em; }
+  .hero-cue:hover { color: var(--ink); }
+  .proj { scroll-margin-top: 5rem; }
+  .knn-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; opacity: .62;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+  .cap-row { position: absolute; left: 0; right: 0; bottom: 1.1rem; pointer-events: none; }
+  .knn-cap { font: .72rem/1.3 var(--mono); color: var(--muted); }
+  .knn-cap b { color: var(--ink); font-weight: 600; }
+  @media (hover:hover) { .knn-cap::after { content: " · move your cursor"; } }
+  .role { color: var(--accent); font-size: clamp(1.25rem, 2.8vw, 1.75rem); font-weight: 560; letter-spacing: -0.01em; margin: 0 0 1.2rem; }
+  .eyebrow { font: .8rem/1 var(--mono); color: var(--accent); margin: 0 0 1.1rem; letter-spacing: .02em; }
+  h1 { font-size: clamp(3rem, 9vw, 6.6rem); line-height: 1; letter-spacing: -0.045em; font-weight: 640; margin: 0 0 .6rem; }
+  .lead { color: var(--muted); font-size: clamp(1.1rem, 2.2vw, 1.4rem); max-width: 34rem; margin: 0 0 1.75rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+/* ---------- hero v2: neural-network look ---------- */
+.hero{background:radial-gradient(80% 70% at 75% 40%,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 70%),var(--bg)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent);font-size:.76rem}
+.hero .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--glow-a);animation:hp 2s infinite}
+@keyframes hp{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero .cur{animation:hb 1s steps(1) infinite}@keyframes hb{50%{opacity:0}}
+.hero h1{background:linear-gradient(100deg,var(--ink) 30%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .role{font-family:var(--mono);font-size:clamp(1.05rem,2.3vw,1.45rem);font-weight:500}
+@media (prefers-reduced-motion:reduce){.hero .pulse,.hero .cur{animation:none}}
+
+/* ---------- hero v3: model window ---------- */
+.hero{background:linear-gradient(color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1px) 0 0/48px 48px,radial-gradient(70% 70% at 78% 45%,color-mix(in srgb,var(--accent2) 16%,transparent),transparent 70%),var(--bg)}
+
+/* ---------- hero: Ireland in digits + larger copy ---------- */
+.hero-isle{width:100%;max-width:34rem;justify-self:start;display:grid;justify-items:center;gap:1rem}
+@media (min-width:1000px){.hero-isle{justify-self:end}}
+.isle-wrap{position:relative;display:inline-block}
+.isle-art{margin:0;font:clamp(8px,1.05vw,11.5px)/1 var(--mono);color:var(--muted);display:grid;grid-template-columns:repeat(56,1ch);grid-auto-rows:1em}
+.isle-art b{font-weight:400;display:block;width:1ch;height:1em;text-align:center}
+.isle-art .n{opacity:0;transition:opacity 220ms ease,color 700ms ease}
+.isle-art .n.on{opacity:.5}
+.isle-art .n.hi{opacity:1;color:var(--accent)}
+.isle-art .dub{display:inline-block;width:1ch;text-align:center;color:var(--accent);opacity:0;text-shadow:0 0 8px var(--accent)}
+.isle-art .dub.on{opacity:1}
+.dub-l{position:absolute;margin-left:14px;transform:translateY(-50%);font:.8rem/1 var(--mono);color:var(--accent);opacity:0;transition:opacity 400ms ease}
+.dub-l.on{opacity:1}
+.isle-cap{margin:0;font:.85rem/1.5 var(--mono);color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.isle-art .dub.on{animation:dubp 1.8s ease-in-out infinite}}
+@keyframes dubp{50%{transform:scale(1.7)}}
+@media (min-width:1000px){.hero-main{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(3.2rem,8.2vw,6.9rem)}
+.hero .role{font-size:clamp(1.2rem,2.3vw,1.6rem)}
+.hero .hero-copy>*{max-width:52rem}
+.hero .lead{font-size:clamp(1.25rem,2.5vw,1.65rem);max-width:44rem}
+.hero .now{font-size:1rem;gap:.9rem;padding:.55rem .6rem .55rem 1.1rem}
+.hero .now-logo{height:32px}
+.hero .btn{font-size:1.05rem;padding:.8rem 1.15rem}
+
+.hero .lead{margin-bottom:1.1rem}
+.now{display:inline-flex;align-items:center;gap:.7rem;padding:.45rem .5rem .45rem .9rem;margin:0 0 1.5rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:.78rem/1 var(--mono);color:var(--muted)}
+.now-logo{display:block;height:26px;width:auto;background:#fff;border-radius:7px;padding:3px 6px}

@@ -1,0 +1,1 @@
+(function(){var w=document.querySelector('.cert-marquee');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var u=w.querySelector('ul');Array.prototype.slice.call(u.children).forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');u.appendChild(c);});w.classList.add('marq-on');})();
